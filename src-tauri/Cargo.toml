@@ -1,6 +1,6 @@
 [package]
 name = "depradar"
-version = "1.0.1"
+version = "1.0.2"
 description = "Detects outdated and vulnerable dependencies in local projects and GitHub repositories"
 authors = ["Sikander RAVATE"]
 edition = "2021"
@@ -30,7 +30,7 @@ semver = "1"
 node-semver = "2"
 pep440_rs = "0.7"
 cargo-lock = "11"
-walkdir = "2"
+walkdir = "3"
 futures = "0.3"
 reqwest = { version = "0.13", default-features = false, features = ["json", "rustls"] }
 tokio = { version = "1", features = ["sync", "rt", "macros", "time", "fs"] }
