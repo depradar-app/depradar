@@ -85,7 +85,7 @@ The UI is available in English (default), French, Spanish, German, Portuguese, I
 
 ## Platforms
 
-macOS (universal: Apple Silicon + Intel), Linux (x86_64 and arm64, built on Ubuntu 22.04 for wide glibc compatibility) and Windows (a Tauri application). Installers are built automatically by CI on every `v*` tag (see `.github/workflows/release.yml`). The app can also check for and install updates itself from the sidebar's "Check for update" button (it asks for confirmation first, since installing restarts the app).
+macOS (Apple Silicon only), Linux (x86_64 and arm64, built on Ubuntu 22.04 for wide glibc compatibility) and Windows (a Tauri application). Installers are built automatically by CI on every `v*` tag (see `.github/workflows/release.yml`). The app can also check for and install updates itself from the sidebar's "Check for update" button (it asks for confirmation first, since installing restarts the app).
 
 ### Signing the macOS build
 
@@ -125,5 +125,5 @@ CI (`.github/workflows/ci.yml`): lint, tests and coverage gates (JS and Rust, 90
 - Maven: dependencies whose version comes from a profile, or from a BOM that can't be fetched from Maven Central, are skipped rather than misreported. Gradle support is limited to literal coordinates (`"group:artifact:1.2.3"`, the map notation) and version catalogs: versions computed by Groovy/Kotlin code can't be read statically.
 - Go: replaced modules are reported under the fork that is really built; modules replaced by a local directory are not checked.
 - The npm lockfile formats supported are `package-lock.json` (lockfileVersion 2/3; a v1-only file is reported as an unsupported-format warning), `yarn.lock` (classic and berry), `pnpm-lock.yaml` and the text `bun.lock`.
-- An Intel Mac can't use the v0.6.1 Homebrew build (Apple Silicon only); the next release is universal.
+- Intel Macs are not supported: macOS builds are Apple Silicon only.
 - Vulnerability checks only run against a version that is really in use (see above), never against the floor of a range.
